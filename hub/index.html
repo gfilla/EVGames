@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Playtime</title>
+    <meta name="theme-color" content="#FF9ACB" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Playtime" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div id="portrait-overlay">
+      <div class="portrait-message">
+        <div class="portrait-emoji">🔄</div>
+        Turn me sideways!
+      </div>
+    </div>
+
+    <div id="app">
+      <div id="start-screen" class="screen">
+        <button id="start-btn" type="button" class="big-button">Tap to play! ✨</button>
+      </div>
+
+      <div id="home-screen" class="screen hidden">
+        <div id="game-grid" class="game-grid"></div>
+      </div>
+
+      <div id="game-screen" class="screen hidden">
+        <button id="home-btn" type="button" class="home-button" aria-label="Home">🏠</button>
+        <div id="game-container" class="game-container"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

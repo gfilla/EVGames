@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Kid app: always the pastel theme, never follow system dark mode. */
+:root {
+  --color-rainbow-red: #FF6B81;
+  --color-rainbow-orange: #FFA36B;
+  --color-rainbow-yellow: #FFD966;
+  --color-rainbow-green: #8CE99A;
+  --color-rainbow-blue: #74C0FC;
+  --color-rainbow-purple: #C084FC;
+  --color-pink: #FF9ACB;
+  --color-gold: #FFD166;
+  --color-cream: #FFF8F0;
+  --color-ink: #4A3B5C;
+  --font-display: 'Baloo 2', 'Comic Sans MS', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+html, body, #root {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-ink);
+  background: linear-gradient(180deg, var(--color-cream), #FDEBF3);
+  font-family: system-ui, sans-serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Big, round, thumb-friendly — every tappable control in the game uses this. */
+.tap-target {
+  min-width: 64px;
+  min-height: 64px;
+}
+
+@keyframes confetti-fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(420px) rotate(360deg);
+    opacity: 0;
+  }
+}
+.animate-confetti-fall {
+  animation-name: confetti-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
