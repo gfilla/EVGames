@@ -71,6 +71,17 @@ export const audio = {
     playTone({ frequency: 520, duration: 0.08, type: 'triangle' });
   },
 
+  /** Two quick low thuds — a happy chomp, used by Feed the Monster. */
+  playChomp() {
+    playTone({ frequency: 150, glideTo: 90, duration: 0.1, type: 'square' });
+    playTone({ frequency: 150, glideTo: 90, duration: 0.1, type: 'square', delay: 0.12 });
+  },
+
+  /** A low, silly downward wobble — the monster's satisfied burp. */
+  playBurp() {
+    playTone({ frequency: 180, glideTo: 70, duration: 0.35, type: 'sawtooth' });
+  },
+
   /** Happy little ascending fanfare — the shared celebration sound. */
   playSuccess() {
     [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {

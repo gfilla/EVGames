@@ -74,6 +74,45 @@ button {
   box-shadow: 0 2px 0 #d9709f;
 }
 
+.start-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 5vh, 3rem);
+}
+
+.splash-title {
+  margin: 0;
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 900;
+  text-align: center;
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: splash-wiggle 2.2s ease-in-out infinite, splash-shimmer 4s linear infinite;
+}
+
+@keyframes splash-wiggle {
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: rotate(2deg) scale(1.04);
+  }
+}
+
+@keyframes splash-shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
 /* ---------- Home screen ---------- */
 
 .game-grid {
@@ -252,6 +291,193 @@ button {
 .piano-key-active {
   transform: translateY(6px) scale(0.97);
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Feed the Monster ---------- */
+
+.monster-game {
+  background: linear-gradient(180deg, #e8f9e0, #fffaf0);
+}
+
+.monster-prompt {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+.prompt-row {
+  display: flex;
+  gap: 0.75rem;
+  background: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+}
+.prompt-icon {
+  font-size: 2.5rem;
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.prompt-icon-done {
+  opacity: 1;
+  filter: none;
+}
+.prompt-swatch {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1), 0 0 0 6px white;
+}
+
+.monster-char {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(6rem, 18vw, 11rem);
+  z-index: 5;
+  pointer-events: none;
+}
+.monster-chomp {
+  animation: monster-chomp 0.3s ease-out;
+}
+@keyframes monster-chomp {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+.monster-food {
+  position: absolute;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  z-index: 10;
+  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.15));
+}
+.monster-food-dragging {
+  z-index: 30;
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+/* ---------- Find the Hidden Animal ---------- */
+
+.hidden-animal-game {
+  background: linear-gradient(180deg, #d0ebff, #fff8f0);
+}
+
+.hidden-animal-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 2rem;
+  padding-left: 7rem;
+}
+
+.hidden-spot {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 28px;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hidden-spot-wiggle {
+  animation: spot-wiggle 0.35s ease-in-out;
+}
+@keyframes spot-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+.hidden-spot-found {
+  background: white;
+  animation: spot-found 0.4s ease-out;
+}
+@keyframes spot-found {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- Sticker Scene ---------- */
+
+.sticker-scene-game {
+  background: linear-gradient(180deg, #d8f0ff 0%, #d8f0ff 70%, #cdeccb 70%, #cdeccb 100%);
+}
+
+.sticker-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.sticker-tray {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0 1rem;
+  overflow-x: auto;
+}
+
+.sticker-tray-item {
+  font-size: 3rem;
+  touch-action: none;
+  flex: none;
+}
+
+.sticker-placed {
+  position: absolute;
+  font-size: clamp(3rem, 8vw, 5rem);
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  z-index: 10;
+}
+.sticker-dragging {
+  z-index: 40;
+  transform: translate(-50%, -50%) scale(1.15);
+}
+.sticker-dance {
+  animation: sticker-dance 0.5s ease-in-out;
+}
+@keyframes sticker-dance {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1.1);
+  }
+  75% {
+    transform: translate(-50%, -50%) rotate(12deg) scale(1.1);
+  }
 }
 
 /* ---------- Celebration / confetti ---------- */

@@ -1,6 +1,6 @@
 // Bump this on every deploy that changes any cached asset — it's the only
 // thing that needs to change to push an update to installed/offline devices.
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = `playtime-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -15,6 +15,9 @@ const PRECACHE_URLS = [
   './js/core/settings.js',
   './js/games/bubble-pop.js',
   './js/games/sound-piano.js',
+  './js/games/feed-the-monster.js',
+  './js/games/find-hidden-animal.js',
+  './js/games/sticker-scene.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',

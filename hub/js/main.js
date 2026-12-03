@@ -4,8 +4,11 @@ import { createParentGate } from './core/settings.js';
 
 import bubblePop from './games/bubble-pop.js';
 import soundPiano from './games/sound-piano.js';
+import feedTheMonster from './games/feed-the-monster.js';
+import findHiddenAnimal from './games/find-hidden-animal.js';
+import stickerScene from './games/sticker-scene.js';
 
-const GAMES = [bubblePop, soundPiano];
+const GAMES = [bubblePop, soundPiano, feedTheMonster, findHiddenAnimal, stickerScene];
 
 const api = { audio };
 
