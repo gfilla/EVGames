@@ -15,23 +15,38 @@ export default {
   _api: null,
   _spawnTimer: null,
   _popCount: 0,
+  _roundOver: false,
   _offMiss: null,
+  _offPlayAgain: null,
 
   start(container, api) {
     this._container = container;
     this._api = api;
-    this._popCount = 0;
+    this._offMiss = null;
+    this._offPlayAgain = null;
 
     container.classList.add('bubble-pop-game');
+    container.innerHTML = `
+      <div class="bubble-counter">🫧 <span class="bubble-counter-value">0</span></div>
+      <div class="bubble-end-screen hidden">
+        <div class="bubble-end-card">
+          <p class="bubble-end-message">Good job! Play again?</p>
+          <button type="button" class="bubble-end-button" aria-label="Play again">🔄</button>
+        </div>
+      </div>
+    `;
+
+    const playAgainBtn = container.querySelector('.bubble-end-button');
+    this._offPlayAgain = onTap(playAgainBtn, () => this._beginRound());
 
     this._offMiss = onTap(container, (e) => {
+      if (this._roundOver) return;
       if (e.target !== container) return; // a bubble already handled its own tap
       this._spawnSparkle(e.clientX, e.clientY);
       api.audio.playTapFeedback();
     });
 
-    this._spawnTimer = setInterval(() => this._spawnBubble(), SPAWN_INTERVAL_MS);
-    this._spawnBubble();
+    this._beginRound();
   },
 
   stop() {
@@ -48,14 +63,34 @@ export default {
     this.stop();
     this._offMiss?.();
     this._offMiss = null;
+    this._offPlayAgain?.();
+    this._offPlayAgain = null;
     if (this._container) this._container.innerHTML = '';
     this._container = null;
     this._api = null;
   },
 
+  _beginRound() {
+    this.stop();
+    this._container.querySelectorAll('.bubble').forEach((b) => b.remove());
+    this._container.querySelector('.bubble-end-screen').classList.add('hidden');
+
+    this._popCount = 0;
+    this._roundOver = false;
+    this._updateCounter();
+
+    this._spawnTimer = setInterval(() => this._spawnBubble(), SPAWN_INTERVAL_MS);
+    this._spawnBubble();
+  },
+
+  _updateCounter() {
+    const el = this._container.querySelector('.bubble-counter-value');
+    if (el) el.textContent = String(this._popCount);
+  },
+
   _spawnBubble() {
     const container = this._container;
-    if (!container) return;
+    if (!container || this._roundOver) return;
 
     const size = 70 + Math.random() * 60;
     const isSurprise = Math.random() < SURPRISE_CHANCE;
@@ -70,7 +105,7 @@ export default {
       bubble.dataset.surprise = SURPRISE_EMOJI[Math.floor(Math.random() * SURPRISE_EMOJI.length)];
     }
 
-    bubble.addEventListener('animationend', () => bubble.remove());
+    bubble.addEventListener('animationend', () => this._bubbleEscaped(bubble));
     // Stop the container's own tap listener from also firing for taps that land on a bubble.
     bubble.addEventListener('pointerdown', (e) => e.stopPropagation());
     onTap(bubble, (e) => {
@@ -82,7 +117,7 @@ export default {
   },
 
   _popBubble(bubble) {
-    if (bubble.dataset.popped) return;
+    if (bubble.dataset.popped || this._roundOver) return;
     bubble.dataset.popped = 'true';
     const api = this._api;
     const surprise = bubble.dataset.surprise;
@@ -99,9 +134,22 @@ export default {
     setTimeout(() => bubble.remove(), 260);
 
     this._popCount += 1;
+    this._updateCounter();
     if (this._popCount % CELEBRATE_EVERY_N_POPS === 0) {
       celebrate({ emoji: '🎉' });
     }
+  },
+
+  /** A bubble that floats all the way up without being popped ends the round. */
+  _bubbleEscaped(bubble) {
+    bubble.remove();
+    if (bubble.dataset.popped || this._roundOver) return;
+
+    this._roundOver = true;
+    this.stop();
+    this._container.querySelectorAll('.bubble').forEach((b) => b.remove());
+    this._api.audio.playSuccess();
+    this._container.querySelector('.bubble-end-screen').classList.remove('hidden');
   },
 
   _spawnSparkle(x, y) {

@@ -245,6 +245,63 @@ button {
   }
 }
 
+.bubble-counter {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  background: white;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bubble-end-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.5);
+}
+.bubble-end-card {
+  background: white;
+  border-radius: 28px;
+  padding: 2.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.1), 0 16px 32px rgba(0, 0, 0, 0.1);
+}
+.bubble-end-message {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 800;
+  color: var(--ink);
+  text-align: center;
+}
+.bubble-end-button {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: white;
+  font-size: 2.5rem;
+  box-shadow: 0 6px 0 #d9709f;
+}
+.bubble-end-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #d9709f;
+}
+
 /* ---------- Sound Piano ---------- */
 
 .sound-piano-game {

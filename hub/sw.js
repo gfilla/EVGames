@@ -1,6 +1,6 @@
 // Bump this on every deploy that changes any cached asset — it's the only
 // thing that needs to change to push an update to installed/offline devices.
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const CACHE_NAME = `playtime-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
