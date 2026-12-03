@@ -1,6 +1,6 @@
 // Bump this on every deploy that changes any cached asset — it's the only
 // thing that needs to change to push an update to installed/offline devices.
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = `playtime-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -42,19 +42,20 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Network-first: always try to fetch the latest version first (so changes
+// show up immediately while online, with no manual cache-clearing needed),
+// and only fall back to whatever's cached when the network request fails —
+// which is what actually makes the app work offline.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          return response;
-        })
-        .catch(() => cached);
-    }),
+    fetch(event.request)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return response;
+      })
+      .catch(() => caches.match(event.request)),
   );
 });
