@@ -705,6 +705,20 @@ button {
   z-index: 2;
 }
 
+/* ---------- Legacy arcade (embedded prototype) ---------- */
+
+.legacy-game {
+  background: #fff8f0;
+}
+
+.legacy-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
 /* ---------- Celebration / confetti ---------- */
 
 .confetti-canvas {

@@ -10,6 +10,7 @@ import stickerScene from './games/sticker-scene.js';
 import buildAFriend from './games/build-a-friend.js';
 import coloringBook from './games/coloring-book.js';
 import puppyHome from './games/puppy-home.js';
+import legacyArcade from './games/legacy-arcade.js';
 
 const GAMES = [
   bubblePop,
@@ -20,6 +21,7 @@ const GAMES = [
   buildAFriend,
   coloringBook,
   puppyHome,
+  legacyArcade,
 ];
 
 const api = { audio };
