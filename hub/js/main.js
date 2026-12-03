@@ -32,6 +32,7 @@ const gameScreen = document.getElementById('game-screen');
 const gameGrid = document.getElementById('game-grid');
 const gameContainer = document.getElementById('game-container');
 const homeBtn = document.getElementById('home-btn');
+const resetBtn = document.getElementById('reset-btn');
 const startBtn = document.getElementById('start-btn');
 
 const SCREENS = [startScreen, homeScreen, gameScreen];
@@ -65,6 +66,11 @@ function openGame(game) {
   game.start(gameContainer, api);
 }
 
+/** Every game's start() already fully (re)initializes its state, so "reset" is just restarting it fresh. */
+function resetGame() {
+  if (activeGame) openGame(activeGame);
+}
+
 function goHome() {
   if (activeGame) {
     activeGame.stop();
@@ -79,6 +85,7 @@ onTap(startBtn, () => {
   showScreen(homeScreen);
 });
 onTap(homeBtn, goHome);
+onTap(resetBtn, resetGame);
 
 buildHomeGrid();
 

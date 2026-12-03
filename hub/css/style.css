@@ -150,11 +150,16 @@ button {
   overflow: hidden;
 }
 
-.home-button {
+.game-toolbar {
   position: absolute;
   top: 16px;
   left: 16px;
   z-index: 50;
+  display: flex;
+  gap: 12px;
+}
+
+.toolbar-button {
   width: 64px;
   height: 64px;
   border-radius: 50%;
@@ -165,7 +170,7 @@ button {
   align-items: center;
   justify-content: center;
 }
-.home-button:active {
+.toolbar-button:active {
   transform: scale(0.92);
 }
 
