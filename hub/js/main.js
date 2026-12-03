@@ -7,8 +7,20 @@ import soundPiano from './games/sound-piano.js';
 import feedTheMonster from './games/feed-the-monster.js';
 import findHiddenAnimal from './games/find-hidden-animal.js';
 import stickerScene from './games/sticker-scene.js';
+import buildAFriend from './games/build-a-friend.js';
+import coloringBook from './games/coloring-book.js';
+import puppyHome from './games/puppy-home.js';
 
-const GAMES = [bubblePop, soundPiano, feedTheMonster, findHiddenAnimal, stickerScene];
+const GAMES = [
+  bubblePop,
+  soundPiano,
+  feedTheMonster,
+  findHiddenAnimal,
+  stickerScene,
+  buildAFriend,
+  coloringBook,
+  puppyHome,
+];
 
 const api = { audio };
 

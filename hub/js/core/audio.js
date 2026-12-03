@@ -71,6 +71,12 @@ export const audio = {
     playTone({ frequency: 520, duration: 0.08, type: 'triangle' });
   },
 
+  /** A quick two-stage shutter click, used by Build-a-Friend's "take a picture" button. */
+  playCameraClick() {
+    playTone({ frequency: 1200, duration: 0.03, type: 'square' });
+    playTone({ frequency: 900, duration: 0.05, type: 'square', delay: 0.05 });
+  },
+
   /** Two quick low thuds — a happy chomp, used by Feed the Monster. */
   playChomp() {
     playTone({ frequency: 150, glideTo: 90, duration: 0.1, type: 'square' });

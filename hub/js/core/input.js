@@ -46,7 +46,15 @@ export function onDrag(el, { onStart, onMove, onEnd } = {}) {
   function down(e) {
     if (pointerId !== null) return;
     pointerId = e.pointerId;
-    el.setPointerCapture?.(pointerId);
+    // Capture keeps the drag tracking even if a fast real finger briefly
+    // leaves the element's bounds. It's a nice-to-have, not essential — some
+    // input sources report a pointerId the browser won't let us capture, and
+    // that should never crash the drag.
+    try {
+      el.setPointerCapture?.(pointerId);
+    } catch {
+      // ignore — onMove/onEnd below key off the matching pointerId regardless
+    }
     onStart?.(e);
   }
   function move(e) {
